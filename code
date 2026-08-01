@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biggest Number Finder</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("BACKGROUND_IMAGE_URL_HERE") center center/cover no-repeat;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:430px;
+    padding:35px;
+    border-radius:18px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,.15);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:7px;
+    border:none;
+    border-radius:8px;
+    font-size:17px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 28px;
+    font-size:17px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#4CAF50;
+    color:white;
+}
+
+button:hover{
+    background:#43a047;
+}
+
+#thinking{
+    margin-top:25px;
+    font-size:24px;
+    font-weight:bold;
+    opacity:0;
+}
+
+.fade{
+    animation:fade 0.9s ease-in-out;
+}
+
+@keyframes fade{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+}
+
+#result{
+    margin-top:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<h1>Biggest Number Finder</h1>
+
+<input type="number" id="n1" placeholder="First number"><br>
+<input type="number" id="n2" placeholder="Second number"><br>
+<input type="number" id="n3" placeholder="Third number"><br>
+<input type="number" id="n4" placeholder="Fourth number"><br>
+
+<button onclick="findLargest()">Find Biggest</button>
+
+<div id="thinking"></div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const messages = [
+"hmmm...",
+"thinking...",
+"hm...",
+"hmmmm...",
+"thinking...",
+"I'm Madelyn and I'm a bad driver.",
+"I didn't see a stop sign.",
+"hmm...",
+"hmmmmmm...",
+"thinking..."
+];
+
+async function findLargest(){
+
+    let nums = [
+        Number(document.getElementById("n1").value),
+        Number(document.getElementById("n2").value),
+        Number(document.getElementById("n3").value),
+        Number(document.getElementById("n4").value)
+    ];
+
+    if(nums.some(n=>isNaN(n))){
+        alert("Please enter all four numbers.");
+        return;
+    }
+
+    document.getElementById("result").textContent="";
+
+    const thinking=document.getElementById("thinking");
+
+    let index=0;
+
+    thinking.style.opacity=1;
+
+    const interval=setInterval(()=>{
+        thinking.classList.remove("fade");
+        void thinking.offsetWidth;
+        thinking.textContent=messages[index % messages.length];
+        thinking.classList.add("fade");
+        index++;
+    },500);
+
+    await new Promise(resolve=>setTimeout(resolve,5000));
+
+    clearInterval(interval);
+
+    thinking.textContent="";
+
+    let biggest=Math.max(...nums);
+
+    document.getElementById("result").innerHTML=
+    `The biggest number is <br><span style="font-size:42px;color:#FFD54F;">${biggest}</span>`;
+}
+
+</script>
+
+</body>
+</html>
