@@ -18,7 +18,7 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    background:url("BACKGROUND_IMAGE_URL_HERE") center center/cover no-repeat;
+    background:url("IMG_9627.JPG") center center/cover no-repeat;
 }
 
 .overlay{
